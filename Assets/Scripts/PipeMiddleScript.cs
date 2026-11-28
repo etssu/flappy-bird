@@ -19,7 +19,6 @@ public class PipeMiddleScript : MonoBehaviour
     {
         if (collision.gameObject.layer == 3)
         {
-            print("Collision");
             logic.addScore(1);
         }
     }
