@@ -14,6 +14,7 @@ public class BirdScript : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.simulated = false;
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
         maxHeight = Camera.main.ScreenToWorldPoint(new Vector3(0, Screen.height, 0)).y;
         minHeight = Camera.main.ScreenToWorldPoint(new Vector3(0, 0, 0)).y;
@@ -22,16 +23,19 @@ public class BirdScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && birdIsAlive)
+        if (logic.gameStarted)
         {
-            rb.linearVelocity = Vector2.up * flapStrength;
-        }
+            if (Keyboard.current.spaceKey.wasPressedThisFrame && birdIsAlive)
+            {
+                rb.linearVelocity = Vector2.up * flapStrength;
+            }
 
 
-        if (transform.position.y > maxHeight || transform.position.y < minHeight)
-        {
-            logic.gameOver();
-            birdIsAlive = false;
+            if (transform.position.y > maxHeight || transform.position.y < minHeight)
+            {
+                logic.gameOver();
+                birdIsAlive = false;
+            }
         }
     }
 
@@ -39,5 +43,10 @@ public class BirdScript : MonoBehaviour
     {
         logic.gameOver();
         birdIsAlive = false;
+    }
+
+    public void startBird()
+    {
+        rb.simulated = true;
     }
 }

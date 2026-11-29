@@ -6,23 +6,28 @@ public class PipeSpawnerScript : MonoBehaviour
     [SerializeField] private float spawnRate = 2;
     private float timer = 0;
     [SerializeField] private float heightOffset = 7;
+    private LogicScript logic;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spawnPipe();
+        logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (timer < spawnRate)
+        if (logic.gameStarted)
         {
-            timer += Time.deltaTime;
-        } else
-        {
-            spawnPipe();
-            timer = 0;
+            if (timer < spawnRate)
+            {
+                timer += Time.deltaTime;
+            }
+            else
+            {
+                spawnPipe();
+                timer = 0;
+            }
         }
     }
 
