@@ -19,6 +19,7 @@ public class LogicScript : MonoBehaviour
         birdScript = GameObject.FindGameObjectWithTag("Bird").GetComponent<BirdScript>();
         titleScreen.SetActive(true);
         gameOverScreen.SetActive(false);
+        scoreText.enabled = false;
     }
     public void addScore(int scoreToAdd)
     {
@@ -31,6 +32,7 @@ public class LogicScript : MonoBehaviour
         titleScreen.SetActive(false);
         gameStarted = true;
         birdScript.startBird();
+        scoreText.enabled = true;
     }
 
     public void restartGame()

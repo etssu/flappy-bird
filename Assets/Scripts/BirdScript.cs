@@ -7,6 +7,8 @@ public class BirdScript : MonoBehaviour
     [SerializeField] private float flapStrength = 2f;
     public LogicScript logic;
     public bool birdIsAlive = true;
+    private Vector3 targetPosition;
+    [SerializeField] private float moveSpeed = 3f;
 
     private float maxHeight;
     private float minHeight;
