@@ -1,6 +1,24 @@
 # Flappy Bird
 ---
 
+A simple 2D Flappy Bird game developed in Unity using C#.
+
+The goal is to control a bird, avoid obstacles, and achieve the highest possible score. The project focuses on learning Unity basics, including player movement, physics, collision detection, object spawning, UI elements, and game state management.
+
+### Features
+- Bird movement and jumping mechanics
+- Randomly spawned pipes
+- Collision detection
+- Score tracking
+- Start screen
+- Game Over screen
+- Restart functionality
+
+### Technologies
+- Unity
+- C#
+- Unity 2D Physics
+
 ## Credits & Attributions
 
 ### Game Assets
