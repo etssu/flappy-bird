@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +8,8 @@ public class BirdScript : MonoBehaviour
     [SerializeField] private float flapStrength = 2f;
     public LogicScript logic;
     public bool birdIsAlive = true;
+    public bool birdPlaced = false;
+    private bool birdCanMove = false;
     private Vector3 targetPosition;
     [SerializeField] private float moveSpeed = 3f;
 
@@ -20,12 +23,23 @@ public class BirdScript : MonoBehaviour
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
         maxHeight = Camera.main.ScreenToWorldPoint(new Vector3(0, Screen.height, 0)).y;
         minHeight = Camera.main.ScreenToWorldPoint(new Vector3(0, 0, 0)).y;
+        targetPosition = new Vector3(0, 0, 0);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (logic.gameStarted)
+        if (birdCanMove && !birdPlaced)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+            if (Vector3.Distance(transform.position, targetPosition) < 0.01f)
+            {
+                birdPlaced = true;
+                rb.simulated = true;
+            }
+        }
+        
+        if (logic.gameStarted && birdPlaced && birdIsAlive)
         {
             if (Keyboard.current.spaceKey.wasPressedThisFrame && birdIsAlive)
             {
@@ -49,6 +63,6 @@ public class BirdScript : MonoBehaviour
 
     public void startBird()
     {
-        rb.simulated = true;
+        birdCanMove = true;
     }
 }
