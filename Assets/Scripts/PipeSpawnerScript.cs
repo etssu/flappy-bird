@@ -29,8 +29,7 @@ public class PipeSpawnerScript : MonoBehaviour
                 firstPipeSpawned = true;
                 timer = 0;
             }
-            else
-            {
+            else {
                 if (timer < spawnRate)
                 {
                     timer += Time.deltaTime;
@@ -38,7 +37,6 @@ public class PipeSpawnerScript : MonoBehaviour
                 else
                 {
                     spawnPipe();
-
                     timer = 0;
                 }
             }
