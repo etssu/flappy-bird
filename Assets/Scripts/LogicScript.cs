@@ -7,7 +7,7 @@ public class LogicScript : MonoBehaviour
     public int playerScore;
 
     public Text scoreText;
-
+    [SerializeField] private Text maxScoreText;
     public GameObject gameOverScreen;
     public GameObject titleScreen;
     public BirdScript birdScript;
@@ -17,9 +17,12 @@ public class LogicScript : MonoBehaviour
     private void Start()
     {
         birdScript = GameObject.FindGameObjectWithTag("Bird").GetComponent<BirdScript>();
+
         titleScreen.SetActive(true);
         gameOverScreen.SetActive(false);
         scoreText.enabled = false;
+
+        maxScoreText.text = PlayerPrefs.GetInt("BestScore", 0).ToString();
     }
     public void addScore(int scoreToAdd)
     {
@@ -45,6 +48,19 @@ public class LogicScript : MonoBehaviour
         gameOverScreen.SetActive(true);
         gameStarted = false;
         birdScript.birdIsAlive = false;
+        saveScore();
+    }
+
+    private void saveScore()
+    {
+        int savedScore = PlayerPrefs.GetInt("BestScore", 0);
+        if (savedScore < playerScore)
+        {
+            PlayerPrefs.SetInt("BestScore", playerScore);
+            PlayerPrefs.Save();
+            savedScore = playerScore;
+        }
+        maxScoreText.text = savedScore.ToString();
     }
 
 }
