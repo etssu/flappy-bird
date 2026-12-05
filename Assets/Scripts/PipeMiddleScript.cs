@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PipeMiddleScript : MonoBehaviour
@@ -16,7 +17,7 @@ public class PipeMiddleScript : MonoBehaviour
     {
         if (collision.gameObject.layer == 3 && bird.birdIsAlive)
         {
-            logic.addScore(1);
+            logic.addScore(1);    
         }
     }
 }

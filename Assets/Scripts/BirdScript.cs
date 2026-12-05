@@ -12,6 +12,7 @@ public class BirdScript : MonoBehaviour
     private bool birdCanMove = false;
     private Vector3 targetPosition;
     [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private AudioManager audioManager;
 
     private float maxHeight;
     private float minHeight;
@@ -44,6 +45,7 @@ public class BirdScript : MonoBehaviour
             if (Keyboard.current.spaceKey.wasPressedThisFrame && birdIsAlive)
             {
                 rb.linearVelocity = Vector2.up * flapStrength;
+                audioManager.PlayFlap();
             }
 
 

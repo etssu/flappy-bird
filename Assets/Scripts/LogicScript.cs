@@ -12,6 +12,7 @@ public class LogicScript : MonoBehaviour
     public GameObject gameOverScreen;
     public GameObject titleScreen;
     public BirdScript birdScript;
+    [SerializeField] private AudioManager audioManager;
 
     public bool gameStarted = false;
 
@@ -30,6 +31,7 @@ public class LogicScript : MonoBehaviour
     {
         playerScore += scoreToAdd;
         scoreText.text = playerScore.ToString();
+        audioManager.PlayPoint();
     }
 
     public void startGame()
