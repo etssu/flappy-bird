@@ -59,6 +59,7 @@ public class BirdScript : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        audioManager.PlayCollision();
         logic.gameOver();
         birdIsAlive = false;
     }

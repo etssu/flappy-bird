@@ -56,6 +56,7 @@ public class LogicScript : MonoBehaviour
         birdScript.birdIsAlive = false;
         totalScore += playerScore;
         saveScore();
+        audioManager.PlayGameOver();
     }
 
     private void saveScore()

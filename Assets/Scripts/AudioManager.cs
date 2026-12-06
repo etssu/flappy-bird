@@ -24,4 +24,13 @@ public class AudioManager : MonoBehaviour
         audioSource.PlayOneShot(pointSound, 0.5f);
     }
 
+    public void PlayCollision()
+    {
+        audioSource.PlayOneShot(collisionSound, 0.5f);
+    }
+
+    public void PlayGameOver()
+    {
+        audioSource.PlayOneShot(gameOverSound);
+    }
 }
