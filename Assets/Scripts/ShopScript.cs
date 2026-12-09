@@ -1,6 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[System.Serializable]
+public class BirdSkin
+{
+    public string skinName;
+    public GameObject birdPrefab;
+    public int price;
+}
 public class ShopScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -9,6 +16,8 @@ public class ShopScript : MonoBehaviour
     public GameObject shopPanel;
 
     public Text totalScoreText;
+
+    public BirdSkin[] birdSkins;
 
     void Start()
     {
@@ -29,6 +38,6 @@ public class ShopScript : MonoBehaviour
         shopPanel.SetActive(false);
     }
     
-
-    
 }
+
+
