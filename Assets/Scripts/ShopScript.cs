@@ -35,18 +35,25 @@ public class ShopScript : MonoBehaviour
         for (int i = 0; i < birdSkins.Length; i++)
         {
             Transform slot = birdGrid.GetChild(i);
+            Transform birdImg = slot.Find("BirdImage");
 
-            GameObject bird = Instantiate(birdSkins[i].birdPrefab);
+            GameObject bird = Instantiate(birdSkins[i].birdPrefab, birdImg);
             bird.transform.localPosition = Vector3.zero;
             bird.transform.localRotation = Quaternion.identity;
-            bird.transform.localScale = Vector3.one;
+            bird.transform.localScale = new Vector3(-1, 1, 1) * 25f;
+
+            Rigidbody2D rb = bird.GetComponent<Rigidbody2D>();
+
+            if (rb != null)
+            {
+                rb.simulated = false;
+            }
 
             Text nameText = slot.Find("BirdName").GetComponent<Text>();
             Text priceText = slot.Find("BirdPrice").GetComponent<Text>();
 
             nameText.text = birdSkins[i].skinName;
             priceText.text = birdSkins[i].price.ToString();
-
         }
     }
 
