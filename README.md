@@ -1,5 +1,4 @@
 # Flappy Bird
----
 
 A simple 2D Flappy Bird game developed in Unity using C#.
 
@@ -13,6 +12,22 @@ The goal is to control a bird, avoid obstacles, and achieve the highest possible
 - Start screen
 - Game Over screen
 - Restart functionality
+- Sound effects and background music
+- Highest and total score tracking
+
+###  Controls
+
+- Space / Left Mouse Button — Make the bird jump.
+- Restart Button — Restart the game after Game Over.
+
+### Gameplay
+
+The player must navigate the bird through gaps between pipes without hitting obstacles or the ground. Each successfully passed pipe increases the score.
+
+### Future Improvements
+
+- Additional bird skins.
+- In-game shop and currency system.
 
 ### Technologies
 - Unity
