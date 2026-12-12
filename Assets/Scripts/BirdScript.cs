@@ -42,7 +42,7 @@ public class BirdScript : MonoBehaviour
         
         if (logic.gameStarted && birdPlaced && birdIsAlive)
         {
-            if (Keyboard.current.spaceKey.wasPressedThisFrame && birdIsAlive)
+            if ((Keyboard.current.spaceKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame) && birdIsAlive)
             {
                 rb.linearVelocity = Vector2.up * flapStrength;
                 audioManager.PlayFlap();
