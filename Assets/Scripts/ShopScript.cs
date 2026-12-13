@@ -18,8 +18,11 @@ public class ShopScript : MonoBehaviour
     public LogicScript logic;
     public GameObject mainMenuPanel;
     public GameObject shopPanel;
+    public Transform selectedBirdArea;
 
     public Text totalScoreText;
+
+    private GameObject currentPreviewBird;
 
     public BirdSkin[] birdSkins;
     public Transform birdGrid;
@@ -33,6 +36,7 @@ public class ShopScript : MonoBehaviour
 
         birdSkins[0].isOwned = true;
         FillBirdSlots();
+        UpdateSelectedBirdPreview();
     }
 
     void FillBirdSlots()
@@ -110,7 +114,9 @@ public class ShopScript : MonoBehaviour
         if (birdSkins[index].isOwned)
         {
             selectedSkinIndex = index;
+
             UpdateAllSkinButtons();
+            UpdateSelectedBirdPreview();
         }
         else
         {
@@ -141,6 +147,7 @@ public class ShopScript : MonoBehaviour
         selectedSkinIndex = index;
 
         UpdateAllSkinButtons();
+        UpdateSelectedBirdPreview();
     }
 
     void ShowMessage(string message)
@@ -158,10 +165,34 @@ public class ShopScript : MonoBehaviour
         messageText.gameObject.SetActive(true);
         messageText.text = message;
 
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(3f);
 
         messageText.gameObject.SetActive(false);
         messageCoroutine = null;
+    }
+
+    void UpdateSelectedBirdPreview()
+    {
+        if (currentPreviewBird != null)
+        {
+            Destroy(currentPreviewBird);
+        }
+
+        currentPreviewBird = Instantiate(
+            birdSkins[selectedSkinIndex].birdPrefab,
+            selectedBirdArea
+        );
+
+        currentPreviewBird.transform.localPosition = Vector3.zero;
+        currentPreviewBird.transform.localRotation = Quaternion.identity;
+        currentPreviewBird.transform.localScale = new Vector3(-1, 1, 1) * 40f;
+
+        Rigidbody2D rb = currentPreviewBird.GetComponent<Rigidbody2D>();
+
+        if (rb != null)
+        {
+            rb.simulated = false;
+        }
     }
 
 }
