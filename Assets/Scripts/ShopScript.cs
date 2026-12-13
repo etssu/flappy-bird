@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 [System.Serializable]
 public class BirdSkin
@@ -23,14 +24,14 @@ public class ShopScript : MonoBehaviour
     public BirdSkin[] birdSkins;
     public Transform birdGrid;
     private int selectedSkinIndex = 0;
+    public TMP_Text messageText;
+    private Coroutine messageCoroutine;
 
     void Start()
     {
-        Debug.Log("Shop Start работает");
-        Debug.Log("BirdGrid children: " + birdGrid.childCount);
-        Debug.Log("BirdSkins: " + birdSkins.Length);
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
 
+        birdSkins[0].isOwned = true;
         FillBirdSlots();
     }
 
@@ -56,11 +57,6 @@ public class ShopScript : MonoBehaviour
             Text nameText = slot.Find("BirdName").GetComponent<Text>();
             Button skinButton = slot.Find("SkinButton").GetComponent<Button>();
             TMP_Text buttonText = skinButton.GetComponentInChildren<TMP_Text>();
-
-            if (!birdSkins[i].isOwned)
-            {
-                buttonText.text = "BUY - " + birdSkins[i].price;
-            }
 
             int skinIndex = i;
             skinButton.onClick.AddListener(() => OnSkinButtonClick(skinIndex));
@@ -134,7 +130,7 @@ public class ShopScript : MonoBehaviour
     {
         if (logic.totalScore < birdSkins[index].price)
         {
-            Debug.Log("Not enough score!");
+            ShowMessage("Not enough score!");
             return;
         }
 
@@ -142,10 +138,30 @@ public class ShopScript : MonoBehaviour
         birdSkins[index].isOwned = true;
 
         totalScoreText.text = logic.totalScore.ToString();
-
         selectedSkinIndex = index;
 
         UpdateAllSkinButtons();
+    }
+
+    void ShowMessage(string message)
+    {
+        if (messageCoroutine != null)
+        {
+            StopCoroutine(messageCoroutine);
+        }
+
+        messageCoroutine = StartCoroutine(DisplayMessage(message));
+    }
+
+    IEnumerator DisplayMessage(string message)
+    {
+        messageText.gameObject.SetActive(true);
+        messageText.text = message;
+
+        yield return new WaitForSeconds(4f);
+
+        messageText.gameObject.SetActive(false);
+        messageCoroutine = null;
     }
 
 }
