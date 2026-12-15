@@ -57,11 +57,11 @@ public class LogicScript : MonoBehaviour
         gameStarted = false;
         birdScript.birdIsAlive = false;
         totalScore += playerScore;
-        saveScore();
+        SaveScore();
         audioManager.PlayGameOver();
     }
 
-    private void saveScore()
+    public void SaveScore()
     {
         int savedScore = PlayerPrefs.GetInt("BestScore", 0);
 

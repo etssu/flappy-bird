@@ -33,6 +33,7 @@ public class ShopScript : MonoBehaviour
     void Start()
     {
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
+        selectedSkinIndex = PlayerPrefs.GetInt("SelectedBirdSkin", 0);
 
         birdSkins[0].isOwned = true;
         FillBirdSlots();
@@ -115,6 +116,9 @@ public class ShopScript : MonoBehaviour
         {
             selectedSkinIndex = index;
 
+            PlayerPrefs.SetInt("SelectedBirdSkin", selectedSkinIndex);
+            PlayerPrefs.Save();
+
             UpdateAllSkinButtons();
             UpdateSelectedBirdPreview();
         }
@@ -146,8 +150,12 @@ public class ShopScript : MonoBehaviour
         totalScoreText.text = logic.totalScore.ToString();
         selectedSkinIndex = index;
 
+        PlayerPrefs.SetInt("SelectedBirdSkin", selectedSkinIndex);
+        PlayerPrefs.Save();
+
         UpdateAllSkinButtons();
         UpdateSelectedBirdPreview();
+        logic.SaveScore();
     }
 
     void ShowMessage(string message)
