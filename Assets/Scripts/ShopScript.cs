@@ -30,12 +30,23 @@ public class ShopScript : MonoBehaviour
     public TMP_Text messageText;
     private Coroutine messageCoroutine;
 
+    void Awake()
+    {
+        birdSkins[0].isOwned = true;
+
+        for (int i = 1; i < birdSkins.Length; i++)
+        {
+            birdSkins[i].isOwned = PlayerPrefs.GetInt("SkinOwned_" + i, 0) == 1;
+        }
+
+        selectedSkinIndex = PlayerPrefs.GetInt("SelectedBirdSkin", 0);
+    }
+
     void Start()
     {
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
-        selectedSkinIndex = PlayerPrefs.GetInt("SelectedBirdSkin", 0);
 
-        birdSkins[0].isOwned = true;
+        selectedSkinIndex = PlayerPrefs.GetInt("SelectedBirdSkin", 0);
         FillBirdSlots();
         UpdateSelectedBirdPreview();
     }
@@ -121,6 +132,7 @@ public class ShopScript : MonoBehaviour
 
             UpdateAllSkinButtons();
             UpdateSelectedBirdPreview();
+            logic.birdScript.ApplySkin(birdSkins[index].birdPrefab);
         }
         else
         {
@@ -153,8 +165,12 @@ public class ShopScript : MonoBehaviour
         PlayerPrefs.SetInt("SelectedBirdSkin", selectedSkinIndex);
         PlayerPrefs.Save();
 
+        PlayerPrefs.SetInt("SkinOwned_" + index, 1);
+        PlayerPrefs.Save();
+
         UpdateAllSkinButtons();
         UpdateSelectedBirdPreview();
+        logic.birdScript.ApplySkin(birdSkins[index].birdPrefab);
         logic.SaveScore();
     }
 
@@ -201,6 +217,12 @@ public class ShopScript : MonoBehaviour
         {
             rb.simulated = false;
         }
+    }
+
+    public GameObject GetSelectedBirdPrefab()
+    {
+        int index = PlayerPrefs.GetInt("SelectedBirdSkin", 0);
+        return birdSkins[index].birdPrefab;
     }
 
 }

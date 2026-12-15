@@ -13,6 +13,7 @@ public class BirdScript : MonoBehaviour
     private Vector3 targetPosition;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private AudioManager audioManager;
+    private GameObject currentSkinVisual;
 
     private float maxHeight;
     private float minHeight;
@@ -68,4 +69,51 @@ public class BirdScript : MonoBehaviour
     {
         birdCanMove = true;
     }
+
+
+    public void ApplySkin(GameObject skinPrefab)
+    {
+        // Remove previous skin
+        if (currentSkinVisual != null)
+        {
+            Destroy(currentSkinVisual);
+        }
+
+        // Hide original bird visuals
+        GetComponent<SpriteRenderer>().enabled = false;
+
+        Animator originalAnimator = GetComponent<Animator>();
+        if (originalAnimator != null)
+        {
+            originalAnimator.enabled = false;
+        }
+
+        // Create new skin as a child
+        currentSkinVisual = Instantiate(skinPrefab, transform, false);
+
+        currentSkinVisual.transform.localPosition = Vector3.zero;
+        currentSkinVisual.transform.localRotation = Quaternion.identity;
+
+        // Disable gameplay scripts
+        BirdScript visualBird = currentSkinVisual.GetComponent<BirdScript>();
+        if (visualBird != null)
+        {
+            visualBird.enabled = false;
+        }
+
+        // Disable physics
+        Rigidbody2D visualRb = currentSkinVisual.GetComponent<Rigidbody2D>();
+        if (visualRb != null)
+        {
+            visualRb.simulated = false;
+        }
+
+        // Disable colliders
+        Collider2D[] colliders = currentSkinVisual.GetComponents<Collider2D>();
+        foreach (Collider2D col in colliders)
+        {
+            col.enabled = false;
+        }
+    }
+
 }

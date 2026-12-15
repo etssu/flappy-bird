@@ -14,12 +14,15 @@ public class LogicScript : MonoBehaviour
     public BirdScript birdScript;
     public GameObject shopButton;
     [SerializeField] private AudioManager audioManager;
+    [SerializeField] private ShopScript shopScript;
+    [SerializeField] private Transform spawnPoint;
 
     public bool gameStarted = false;
 
     private void Start()
     {
         birdScript = GameObject.FindGameObjectWithTag("Bird").GetComponent<BirdScript>();
+        birdScript.ApplySkin(shopScript.GetSelectedBirdPrefab());
 
         titleScreen.SetActive(true);
         gameOverScreen.SetActive(false);
@@ -76,5 +79,7 @@ public class LogicScript : MonoBehaviour
         PlayerPrefs.SetInt("TotalScore", totalScore);
         PlayerPrefs.Save();
     }
+
+
 
 }
