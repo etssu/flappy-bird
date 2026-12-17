@@ -9796,6 +9796,8 @@ MonoBehaviour:
   birdScript: {fileID: 2134297431}
   shopButton: {fileID: 804164118}
   audioManager: {fileID: 1419992654}
+  shopScript: {fileID: 1369901134}
+  spawnPoint: {fileID: 0}
   gameStarted: 0
 --- !u!4 &1527692493
 Transform:
